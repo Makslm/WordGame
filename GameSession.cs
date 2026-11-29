@@ -17,6 +17,7 @@ namespace Task1
 
         private readonly CommandProcessor _commandProcessor;
         private const int TurnTimeLimitMs = 15000;
+        private bool _isGameOver = false;
 
         public GameSession(string baseWord, string language, Player player1, Player player2, ScoreRepository repository)
         {
@@ -31,7 +32,7 @@ namespace Task1
 
         public void Start()
         {
-            while (true)
+            while (!_isGameOver)
             {
                 Console.WriteLine($"\n{Localization.GetText(Language, "WordsList")}: [{string.Join(", ", UsedWords)}]");
                 Console.WriteLine($"{Localization.GetText(Language, "BaseWord")}: {BaseWord}");
@@ -40,7 +41,10 @@ namespace Task1
 
                 if (validWord == null)
                 {
-                    Console.WriteLine(Localization.GetText(Language, "TimeOut"));
+                    if (!_isGameOver)
+                    {
+                        Console.WriteLine(Localization.GetText(Language, "TimeOut"));
+                    }
                     EndGame();
                     return;
                 }
@@ -58,6 +62,9 @@ namespace Task1
 
         private void EndGame()
         {
+            if (_isGameOver) return;
+            _isGameOver = true;
+
             Player winner = (CurrentPlayer == Player1) ? Player2 : Player1;
             CurrentPlayer.Losses++;
             winner.Wins++;
@@ -73,12 +80,12 @@ namespace Task1
             timer.Elapsed += (_, _) => isTimeOut = true;
             timer.Start();
 
-            while (!isTimeOut)
+            while (!isTimeOut && !_isGameOver)
             {
                 Console.WriteLine($"{Localization.GetText(Language, "EnterWord")} {CurrentPlayer.Name}");
                 string? input = ReadLineWithTimer(timer);
 
-                if (input == null) return null;
+                if (input == null || _isGameOver) return null;
 
                 string word = input.Trim().ToLower();
 
@@ -101,7 +108,7 @@ namespace Task1
         private string? ReadLineWithTimer(System.Timers.Timer timer)
         {
             var buffer = new StringBuilder();
-            while (timer.Enabled)
+            while (timer.Enabled && !_isGameOver)
             {
                 if (Console.KeyAvailable)
                 {
@@ -110,7 +117,7 @@ namespace Task1
                     if (key.Key == ConsoleKey.Backspace && buffer.Length > 0) { buffer.Length--; Console.Write("\b \b"); }
                     else if (!char.IsControl(key.KeyChar)) { buffer.Append(key.KeyChar); Console.Write(key.KeyChar); }
                 }
-                else Thread.Sleep(20);
+                else Thread.Sleep(10);
             }
             return null;
         }
