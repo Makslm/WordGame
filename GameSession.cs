@@ -113,9 +113,21 @@ namespace Task1
                 if (Console.KeyAvailable)
                 {
                     var key = Console.ReadKey(intercept: true);
-                    if (key.Key == ConsoleKey.Enter) { Console.WriteLine(); return buffer.ToString(); }
-                    if (key.Key == ConsoleKey.Backspace && buffer.Length > 0) { buffer.Length--; Console.Write("\b \b"); }
-                    else if (!char.IsControl(key.KeyChar)) { buffer.Append(key.KeyChar); Console.Write(key.KeyChar); }
+                    if (key.Key == ConsoleKey.Enter)
+                    {
+                        Console.WriteLine();
+                        return buffer.ToString();
+                    }
+                    if (key.Key == ConsoleKey.Backspace && buffer.Length > 0)
+                    {
+                        buffer.Length--;
+                        Console.Write("\b \b");
+                    }
+                    else if (!char.IsControl(key.KeyChar))
+                    {
+                        buffer.Append(key.KeyChar);
+                        Console.Write(key.KeyChar);
+                    }
                 }
                 else Thread.Sleep(10);
             }
