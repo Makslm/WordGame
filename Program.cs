@@ -9,6 +9,9 @@ namespace Task1
 
         static void Main()
         {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+            Console.InputEncoding = System.Text.Encoding.UTF8;
+
             string language = Localization.SelectLanguage();
             var repository = new ScoreRepository(language);
 
@@ -26,6 +29,15 @@ namespace Task1
             string baseWord = SetBaseWord(language);
             var session = new GameSession(baseWord, language, player1, player2, repository);
 
+            Console.CancelKeyPress += (sender, e) =>
+            {
+                e.Cancel = true;
+                Console.WriteLine("\nВыход из игры. Засчитывается поражение...");
+                session.ForceEndGame();
+                repository.Save();
+                Environment.Exit(0);
+            };
+
             Console.WriteLine($"\n{Localization.GetText(language, "GameStarted")} {player1.Name} VS {player2.Name}");
 
             session.Start();
@@ -34,7 +46,7 @@ namespace Task1
             Console.WriteLine($"\n{Localization.GetText(language, "GameOver")} {Localization.GetText(language, "PressAnyKey")}");
             Console.ReadKey();
         }
-            
+
         static string SetBaseWord(string language)
         {
             Console.WriteLine(Localization.GetText(language, "EnterBaseWord"));

@@ -40,12 +40,8 @@ namespace Task1
 
                 if (validWord == null)
                 {
-                    Player winner = (CurrentPlayer == Player1) ? Player2 : Player1;
-                    CurrentPlayer.Losses++;
-                    winner.Wins++;
-
                     Console.WriteLine(Localization.GetText(Language, "TimeOut"));
-                    Console.WriteLine($"{Localization.GetText(Language, "Winner")} {winner.Name}!");
+                    EndGame();
                     return;
                 }
 
@@ -53,6 +49,20 @@ namespace Task1
                 CurrentPlayer = (CurrentPlayer == Player1) ? Player2 : Player1;
                 Console.WriteLine(Localization.GetText(Language, "Success"));
             }
+        }
+
+        public void ForceEndGame()
+        {
+            EndGame();
+        }
+
+        private void EndGame()
+        {
+            Player winner = (CurrentPlayer == Player1) ? Player2 : Player1;
+            CurrentPlayer.Losses++;
+            winner.Wins++;
+
+            Console.WriteLine($"\n{Localization.GetText(Language, "Winner")} {winner.Name}!");
         }
 
         private string? GetWordWithTimer()
