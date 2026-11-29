@@ -17,6 +17,7 @@ namespace Task1
 
         private readonly CommandProcessor _commandProcessor;
         private const int TurnTimeLimitMs = 15000;
+        private const int PollingDelayMs = 10;
         private bool _isGameOver = false;
 
         public GameSession(string baseWord, string language, Player player1, Player player2, ScoreRepository repository)
@@ -129,7 +130,7 @@ namespace Task1
                         Console.Write(key.KeyChar);
                     }
                 }
-                else Thread.Sleep(10);
+                else Thread.Sleep(PollingDelayMs);
             }
             return null;
         }

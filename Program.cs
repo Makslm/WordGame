@@ -6,6 +6,8 @@ namespace Task1
     {
         private const int MinLengthBaseWord = 8;
         private const int MaxLengthBaseWord = 30;
+        private const int PlayerOneId = 1;
+        private const int PlayerTwoId = 2;
 
         private static GameSession? _session;
         private static ScoreRepository? _repository;
@@ -30,8 +32,8 @@ namespace Task1
                 Environment.Exit(0);
             };
 
-            string p1Name = GetPlayerName(language, 1);
-            string p2Name = GetPlayerName(language, 2);
+            string p1Name = GetPlayerName(language, PlayerOneId);
+            string p2Name = GetPlayerName(language, PlayerTwoId);
 
             Player player1 = _repository.GetOrCreatePlayer(p1Name);
             Player player2 = _repository.GetOrCreatePlayer(p2Name);
