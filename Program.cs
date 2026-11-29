@@ -15,10 +15,13 @@ namespace Task1
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.InputEncoding = System.Text.Encoding.UTF8;
 
+            string language = Localization.SelectLanguage();
+            _repository = new ScoreRepository(language);
+
             Console.CancelKeyPress += (sender, e) =>
             {
                 e.Cancel = true;
-                Console.WriteLine("\nВыход из игры...");
+                Console.WriteLine($"\n{Localization.GetText(language, "ExitGame")}");
                 if (_session != null && _repository != null)
                 {
                     _session.ForceEndGame();
@@ -27,16 +30,8 @@ namespace Task1
                 Environment.Exit(0);
             };
 
-            string language = Localization.SelectLanguage();
-            _repository = new ScoreRepository(language);
-
-            Console.WriteLine($"{Localization.GetText(language, "EnterPlayerName")} 1:");
-            string p1Name = (Console.ReadLine() ?? "").Trim();
-            if (string.IsNullOrWhiteSpace(p1Name)) p1Name = "Player 1";
-
-            Console.WriteLine($"{Localization.GetText(language, "EnterPlayerName")} 2:");
-            string p2Name = (Console.ReadLine() ?? "").Trim();
-            if (string.IsNullOrWhiteSpace(p2Name)) p2Name = "Player 2";
+            string p1Name = GetPlayerName(language, 1);
+            string p2Name = GetPlayerName(language, 2);
 
             Player player1 = _repository.GetOrCreatePlayer(p1Name);
             Player player2 = _repository.GetOrCreatePlayer(p2Name);
@@ -53,6 +48,22 @@ namespace Task1
             Console.ReadKey();
         }
 
+        static string GetPlayerName(string language, int playerNumber)
+        {
+            while (true)
+            {
+                Console.WriteLine($"{Localization.GetText(language, "EnterPlayerName")} {playerNumber}:");
+                string name = (Console.ReadLine() ?? "").Trim();
+
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    return name;
+                }
+
+                Console.WriteLine(Localization.GetText(language, "InvalidName"));
+            }
+        }
+
         static string SetBaseWord(string language)
         {
             Console.WriteLine(Localization.GetText(language, "EnterBaseWord"));
@@ -60,7 +71,7 @@ namespace Task1
 
             if (input == null)
             {
-                Console.WriteLine("\nВыход из игры.");
+                Console.WriteLine($"\n{Localization.GetText(language, "ExitGame")}");
                 Environment.Exit(0);
             }
 

@@ -84,7 +84,13 @@ namespace Task1
             
             ("ru", "ErrorSaving") => "Ошибка при сохранении:",
             ("eng", "ErrorSaving") => "Error saving:",
-            
+
+            ("ru", "ExitGame") => "Выход из игры...",
+            ("eng", "ExitGame") => "Exiting game...",
+
+            ("ru", "InvalidName") => "Имя не может быть пустым. Попробуйте снова.",
+            ("eng", "InvalidName") => "Name cannot be empty. Try again.",
+
             _ => key
         };
     }
