@@ -9,17 +9,14 @@ namespace Task1
 
         static void Main()
         {
-            Console.OutputEncoding = System.Text.Encoding.UTF8;
-            Console.InputEncoding = System.Text.Encoding.UTF8;
-
             string language = Localization.SelectLanguage();
-            var repository = new ScoreRepository();
+            var repository = new ScoreRepository(language);
 
-            Console.WriteLine("Введите имя первого игрока:");
+            Console.WriteLine($"{Localization.GetText(language, "EnterPlayerName")} 1:");
             string p1Name = (Console.ReadLine() ?? "").Trim();
             if (string.IsNullOrWhiteSpace(p1Name)) p1Name = "Player 1";
 
-            Console.WriteLine("Введите имя второго игрока:");
+            Console.WriteLine($"{Localization.GetText(language, "EnterPlayerName")} 2:");
             string p2Name = (Console.ReadLine() ?? "").Trim();
             if (string.IsNullOrWhiteSpace(p2Name)) p2Name = "Player 2";
 
@@ -27,18 +24,17 @@ namespace Task1
             Player player2 = repository.GetOrCreatePlayer(p2Name);
 
             string baseWord = SetBaseWord(language);
+            var session = new GameSession(baseWord, language, player1, player2, repository);
 
-            var session = new GameSession(baseWord, language, player1, player2);
-
-            Console.WriteLine($"\nИгра началась! {player1.Name} VS {player2.Name}");
+            Console.WriteLine($"\n{Localization.GetText(language, "GameStarted")} {player1.Name} VS {player2.Name}");
 
             session.Start();
 
             repository.Save();
-            Console.WriteLine("\nИгра окончена. Статистика сохранена. Нажмите любую клавишу...");
+            Console.WriteLine($"\n{Localization.GetText(language, "GameOver")} {Localization.GetText(language, "PressAnyKey")}");
             Console.ReadKey();
         }
-
+            
         static string SetBaseWord(string language)
         {
             Console.WriteLine(Localization.GetText(language, "EnterBaseWord"));

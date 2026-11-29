@@ -12,10 +12,5 @@
             Wins = wins;
             Losses = losses;
         }
-
-        public override string ToString()
-        {
-            return $"{Name} - Побед: {Wins}, Поражений: {Losses}";
-        }
     }
 }

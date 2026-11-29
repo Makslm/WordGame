@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using System.Timers;
 
 namespace Task1
 {
@@ -16,9 +15,10 @@ namespace Task1
         public List<string> UsedWords { get; set; }
         public Player CurrentPlayer { get; set; }
 
+        private readonly CommandProcessor _commandProcessor;
         private const int TurnTimeLimitMs = 15000;
 
-        public GameSession(string baseWord, string language, Player player1, Player player2)
+        public GameSession(string baseWord, string language, Player player1, Player player2, ScoreRepository repository)
         {
             BaseWord = baseWord;
             Language = language;
@@ -26,6 +26,7 @@ namespace Task1
             Player2 = player2;
             UsedWords = new List<string>();
             CurrentPlayer = Player1;
+            _commandProcessor = new CommandProcessor(repository);
         }
 
         public void Start()
@@ -50,7 +51,6 @@ namespace Task1
 
                 UsedWords.Add(validWord);
                 CurrentPlayer = (CurrentPlayer == Player1) ? Player2 : Player1;
-
                 Console.WriteLine(Localization.GetText(Language, "Success"));
             }
         }
@@ -58,7 +58,6 @@ namespace Task1
         private string? GetWordWithTimer()
         {
             bool isTimeOut = false;
-
             using var timer = new System.Timers.Timer(TurnTimeLimitMs);
             timer.AutoReset = false;
             timer.Elapsed += (_, _) => isTimeOut = true;
@@ -67,34 +66,20 @@ namespace Task1
             while (!isTimeOut)
             {
                 Console.WriteLine($"{Localization.GetText(Language, "EnterWord")} {CurrentPlayer.Name}");
-
                 string? input = ReadLineWithTimer(timer);
+
                 if (input == null) return null;
 
                 string word = input.Trim().ToLower();
 
-                if (word.StartsWith("/"))
+                if (_commandProcessor.TryProcessCommand(word, this))
                 {
                     continue;
                 }
 
-                if (!IsValid(word))
-                {
-                    Console.WriteLine(Localization.GetText(Language, "WordNotValid"));
-                    continue;
-                }
-
-                if (!CanConstructWord(word))
-                {
-                    Console.WriteLine(Localization.GetText(Language, "WordConstruct"));
-                    continue;
-                }
-
-                if (!IsUnique(word))
-                {
-                    Console.WriteLine(Localization.GetText(Language, "WordExist"));
-                    continue;
-                }
+                if (!IsValid(word)) { Console.WriteLine(Localization.GetText(Language, "WordNotValid")); continue; }
+                if (!CanConstructWord(word)) { Console.WriteLine(Localization.GetText(Language, "WordConstruct")); continue; }
+                if (!IsUnique(word)) { Console.WriteLine(Localization.GetText(Language, "WordExist")); continue; }
 
                 timer.Stop();
                 return word;
@@ -111,26 +96,11 @@ namespace Task1
                 if (Console.KeyAvailable)
                 {
                     var key = Console.ReadKey(intercept: true);
-                    if (key.Key == ConsoleKey.Enter)
-                    {
-                        Console.WriteLine();
-                        return buffer.ToString();
-                    }
-                    if (key.Key == ConsoleKey.Backspace && buffer.Length > 0)
-                    {
-                        buffer.Length--;
-                        Console.Write("\b \b");
-                    }
-                    else if (!char.IsControl(key.KeyChar))
-                    {
-                        buffer.Append(key.KeyChar);
-                        Console.Write(key.KeyChar);
-                    }
+                    if (key.Key == ConsoleKey.Enter) { Console.WriteLine(); return buffer.ToString(); }
+                    if (key.Key == ConsoleKey.Backspace && buffer.Length > 0) { buffer.Length--; Console.Write("\b \b"); }
+                    else if (!char.IsControl(key.KeyChar)) { buffer.Append(key.KeyChar); Console.Write(key.KeyChar); }
                 }
-                else
-                {
-                    Thread.Sleep(20);
-                }
+                else Thread.Sleep(20);
             }
             return null;
         }
@@ -143,10 +113,7 @@ namespace Task1
                 _ => false
             };
 
-        private bool IsUnique(string word) =>
-            word != BaseWord && !UsedWords.Contains(word);
-
-        private bool CanConstructWord(string word) =>
-            word.Length <= BaseWord.Length && word.Distinct().All(c => word.Count(x => x == c) <= BaseWord.Count(x => x == c));
+        private bool IsUnique(string word) => word != BaseWord && !UsedWords.Contains(word);
+        private bool CanConstructWord(string word) => word.Length <= BaseWord.Length && word.Distinct().All(c => word.Count(x => x == c) <= BaseWord.Count(x => x == c));
     }
 }

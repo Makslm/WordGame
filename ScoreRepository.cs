@@ -9,6 +9,13 @@ namespace Task1
     {
         private readonly string _filePath = "scores.json";
         private Dictionary<string, Player> _players = new Dictionary<string, Player>();
+        private readonly string _language;
+
+        public ScoreRepository(string language)
+        {
+            _language = language;
+            Load();
+        }
 
         private void Load()
         {
@@ -22,7 +29,7 @@ namespace Task1
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Ошибка при чтении файла: {ex.Message}");
+                Console.WriteLine($"{Localization.GetText(_language, "ErrorReading")} {ex.Message}");
             }
         }
 
@@ -36,7 +43,7 @@ namespace Task1
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Ошибка при сохранении: {ex.Message}");
+                Console.WriteLine($"{Localization.GetText(_language, "ErrorSaving")} {ex.Message}");
             }
         }
 
