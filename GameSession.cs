@@ -12,8 +12,10 @@ namespace Task1
         public Language Language { get; init; }
         public Player Player1 { get; init; }
         public Player Player2 { get; init; }
-        public List<string> UsedWords { get; set; }
-        public Player CurrentPlayer { get; set; }
+        public Player CurrentPlayer { get; private set; }
+
+        private readonly List<string> _usedWords = new();
+        public IReadOnlyList<string> UsedWords => _usedWords;
 
         private readonly CommandProcessor _commandProcessor;
         private const int TurnTimeLimitMs = 15000;
@@ -26,7 +28,6 @@ namespace Task1
             Language = language;
             Player1 = player1;
             Player2 = player2;
-            UsedWords = new List<string>();
             CurrentPlayer = Player1;
             _commandProcessor = new CommandProcessor(repository);
         }
@@ -50,8 +51,8 @@ namespace Task1
                     return;
                 }
 
-                UsedWords.Add(validWord);
-                CurrentPlayer = (CurrentPlayer == Player1) ? Player2 : Player1;
+                AddWord(validWord);
+                SwitchPlayer();
                 Console.WriteLine(Localization.GetText(Language, "Success"));
             }
         }
@@ -67,10 +68,20 @@ namespace Task1
             _isGameOver = true;
 
             Player winner = (CurrentPlayer == Player1) ? Player2 : Player1;
-            CurrentPlayer.Losses++;
-            winner.Wins++;
+            CurrentPlayer.AddLoss();
+            winner.AddWin();
 
             Console.WriteLine($"\n{Localization.GetText(Language, "Winner")} {winner.Name}!");
+        }
+
+        public void AddWord(string word)
+        {
+            _usedWords.Add(word);
+        }
+
+        public void SwitchPlayer()
+        {
+            CurrentPlayer = (CurrentPlayer == Player1) ? Player2 : Player1;
         }
 
         private string? GetWordWithTimer()
