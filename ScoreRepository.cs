@@ -9,9 +9,9 @@ namespace Task1
     {
         private readonly string _filePath = "scores.json";
         private Dictionary<string, Player> _players = new Dictionary<string, Player>();
-        private readonly string _language;
+        private readonly Language _language;
 
-        public ScoreRepository(string language)
+        public ScoreRepository(Language language)
         {
             _language = language;
             Load();

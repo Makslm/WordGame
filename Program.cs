@@ -17,7 +17,7 @@ namespace Task1
             Console.OutputEncoding = System.Text.Encoding.UTF8;
             Console.InputEncoding = System.Text.Encoding.UTF8;
 
-            string language = Localization.SelectLanguage();
+            Language language = Localization.SelectLanguage();
             _repository = new ScoreRepository(language);
 
             Console.CancelKeyPress += (sender, e) =>
@@ -50,7 +50,7 @@ namespace Task1
             Console.ReadKey();
         }
 
-        static string GetPlayerName(string language, int playerNumber)
+        static string GetPlayerName(Language language, int playerNumber)
         {
             while (true)
             {
@@ -66,7 +66,7 @@ namespace Task1
             }
         }
 
-        static string SetBaseWord(string language)
+        static string SetBaseWord(Language language)
         {
             Console.WriteLine(Localization.GetText(language, "EnterBaseWord"));
             string? input = Console.ReadLine();

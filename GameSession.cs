@@ -9,7 +9,7 @@ namespace Task1
     public class GameSession
     {
         public string BaseWord { get; init; }
-        public string Language { get; init; }
+        public Language Language { get; init; }
         public Player Player1 { get; init; }
         public Player Player2 { get; init; }
         public List<string> UsedWords { get; set; }
@@ -20,7 +20,7 @@ namespace Task1
         private const int PollingDelayMs = 10;
         private bool _isGameOver = false;
 
-        public GameSession(string baseWord, string language, Player player1, Player player2, ScoreRepository repository)
+        public GameSession(string baseWord, Language language, Player player1, Player player2, ScoreRepository repository)
         {
             BaseWord = baseWord;
             Language = language;
@@ -138,8 +138,8 @@ namespace Task1
         private bool IsValid(string word) =>
             !string.IsNullOrEmpty(word) && Language switch
             {
-                "ru" => word.All(c => (c >= 'а' && c <= 'я') || c == 'ё'),
-                "eng" => word.All(c => c >= 'a' && c <= 'z'),
+                Language.Russian => word.All(c => (c >= 'а' && c <= 'я') || c == 'ё'),
+                Language.English => word.All(c => c >= 'a' && c <= 'z'),
                 _ => false
             };
 
