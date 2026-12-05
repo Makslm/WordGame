@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Task1
+namespace WordGame
 {
     internal class Program
     {

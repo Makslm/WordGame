@@ -1,4 +1,4 @@
-﻿namespace Task1
+﻿namespace WordGame
 {
     public class Player
     {

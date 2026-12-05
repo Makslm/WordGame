@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
 
-namespace Task1
+namespace WordGame
 {
     public class ScoreRepository
     {
