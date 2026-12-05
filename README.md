@@ -1,9 +1,11 @@
-# Task 1: Words Game (Игра в «Слова»)
+# Word Game (Слова)
 
-Консольное приложение на C# (.NET)
+A console application written in C# (.NET) as part of an internship assignment.
 
-## Реализованные требования
-- **Функциональная парадигма:** неизменяемое состояние (`record`), чистые функции, LINQ, рекурсия и циклы.
-- **Ограничение времени:** таймер на 15 секунд на каждый ход (`System.Timers.Timer`).
-- **Валидация:** проверка длины исходного слова (8–30 символов), запрет на повторный ввод слов и базового слова, учет количества букв.
-- **Локализация:** поддержка русского (`ru`) и английского (`eng`) языков интерфейса и алфавита.
+## Features
+- **Object-Oriented Architecture:** Uses classes, encapsulation, and SOLID principles.
+- **JSON Serialization:** Saves and loads player statistics using `System.Text.Json`.
+- **Localization:** Supports Russian and English languages.
+- **Timer:** Non-blocking timer implemented via `System.Timers.Timer` and `Console.ReadKey`.
+- **Commands:** Supports `/show-words`, `/score`, and `/total-score` directly in-game.
+- **Graceful Exit:** Handles `Ctrl+C` to automatically count a loss and save the result.
