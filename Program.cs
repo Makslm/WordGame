@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace WordGame
 {
@@ -63,6 +64,19 @@ namespace WordGame
 					continue;
 				}
 
+				bool isValidAlphabet = language switch
+				{
+					Language.Russian => name.All(c => (c >= 'а' && c <= 'я') || c == 'ё' || c == ' '),
+					Language.English => name.All(c => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || c == ' '),
+					_ => false
+				};
+
+				if (!isValidAlphabet)
+				{
+					Console.WriteLine(Localization.GetText(language, "InvalidName"));
+					continue;
+				}
+
 				if (forbiddenName != null && name.Equals(forbiddenName, StringComparison.OrdinalIgnoreCase))
 				{
 					Console.WriteLine(Localization.GetText(language, "NameAlreadyTaken"));
@@ -89,6 +103,19 @@ namespace WordGame
 			if (baseWord.Length < MinLengthBaseWord || baseWord.Length > MaxLengthBaseWord)
 			{
 				Console.WriteLine(Localization.GetText(language, "InvalidBaseWord"));
+				return SetBaseWord(language);
+			}
+
+			bool isValidAlphabet = language switch
+			{
+				Language.Russian => baseWord.All(c => (c >= 'а' && c <= 'я') || c == 'ё'),
+				Language.English => baseWord.All(c => c >= 'a' && c <= 'z'),
+				_ => false
+			};
+
+			if (!isValidAlphabet)
+			{
+				Console.WriteLine(Localization.GetText(language, "WordNotValid"));
 				return SetBaseWord(language);
 			}
 
